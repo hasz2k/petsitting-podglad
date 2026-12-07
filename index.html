@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Nazwa marki] – opieka nad zwierzętami (podgląd)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF7F1;color:#2E2A26;font-family:'Nunito',system-ui,sans-serif}
+a{color:#3F5B45}a:hover{color:#2C4231}
+h1,h2,h3,.disp{font-family:'Fredoka',system-ui,sans-serif;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 24px}
+h2{margin:0 0 20px;font-size:36px}
+.card{background:#fff;border-radius:22px;border:1px solid #EADFD0}
+.muted{color:#5A5148}
+.btn{display:inline-block;text-decoration:none;background:#3F5B45;color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;border:none;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{color:#fff;background:#2C4231}
+.btn-ghost{background:#fff;color:#3F5B45;border:2px solid #D9C7AE}
+.btn-ghost:hover{background:#F6F0E7;color:#3F5B45}
+.pill{min-height:44px;padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;border:2px solid #D9C7AE;background:#fff;color:#3F5B45;cursor:pointer}
+.pill.on{border-color:#3F5B45;background:#3F5B45;color:#fff}
+.toggle{min-height:44px;text-align:left;padding:10px 14px;border-radius:14px;font:inherit;font-weight:600;border:2px solid #E3D8C9;background:#fff;color:#2E2A26;cursor:pointer}
+.toggle.on{border-color:#3F5B45;background:#EEF3EC}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{height:44px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;border:1px solid #E3D8C9;background:#fff;color:#2E2A26;cursor:pointer}
+.day.sel{background:#3F5B45;color:#fff;border-color:#3F5B45}
+.day.busy{background:#EDE6DC;color:#8C8378;border-color:#CFC3B3;text-decoration:line-through;cursor:not-allowed}
+.day.blank{visibility:hidden}
+.ph{border-radius:18px;background:#EFE4D4;border:2px dashed #D9C3A5;display:flex;align-items:center;justify-content:center;color:#8A6E4B;font-weight:700}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+label.f input,label.f textarea{padding:12px;border-radius:12px;border:1px solid #CFC3B3;font:inherit;font-weight:400}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 20px;font:inherit;font-weight:700;font-size:16px;color:#2E2A26;display:flex;justify-content:space-between;gap:12px;cursor:pointer}
+/* łapka zamiast kursora – tylko na urządzeniach z myszką */
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+#paw{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:1000;display:none;animation:bob 1.4s ease-in-out infinite}
+#paw.tap{animation:tap .25s ease-out}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(-12deg)}50%{transform:translate(-50%,-50%) rotate(8deg) scale(1.08)}}
+@keyframes tap{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(.75)}}
+@media print{#paw{display:none!important}header{position:static!important}}
+</style>
+</head>
+<body>
+<div id="paw" aria-hidden="true"><svg viewBox="0 0 64 64" width="34" height="34"><g fill="#D9BF9C" stroke="#8A6E4B" stroke-width="3"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="25" cy="15" rx="6" ry="8"/><ellipse cx="39" cy="15" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/></g></svg></div>
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(251,247,241,.94);border-bottom:1px solid #EADFD0">
+<nav aria-label="Główne menu" style="max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<a href="#start" class="disp" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#2E2A26;font-size:22px">
+<svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="#D9BF9C"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="25" cy="15" rx="6" ry="8"/><ellipse cx="39" cy="15" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/></g></svg>[Nazwa marki]</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-weight:600;font-size:15px">
+<a href="#uslugi" style="text-decoration:none">Usługi</a><a href="#rezerwacja" style="text-decoration:none">Rezerwacja</a><a href="#galeria" style="text-decoration:none">Galeria</a><a href="#faq" style="text-decoration:none">Pytania</a>
+<a href="#kontakt" class="btn" style="padding:11px 18px">Zarezerwuj</a></div>
+</nav>
+</header>
+
+<main id="start">
+<section class="wrap" style="padding-top:64px;display:flex;flex-wrap:wrap;align-items:center;gap:40px">
+<div style="flex:1 1 420px;min-width:0">
+<p style="margin:0 0 12px;font-weight:700;color:#8A6E4B;letter-spacing:.04em;text-transform:uppercase;font-size:13px">Petsitting · spacery · opieka domowa</p>
+<h1 style="margin:0 0 18px;font-size:clamp(38px,7vw,54px);line-height:1.05">Spokojna głowa,<br>szczęśliwy pupil</h1>
+<p class="muted" style="margin:0 0 28px;font-size:18px;line-height:1.6;max-width:520px">Zaopiekuję się Twoim psem lub kotem tak, jak Ty byś to zrobił – z uważnością, cierpliwością i codzienną relacją ze zdjęciami.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#rezerwacja" class="btn">Sprawdź wolne terminy</a><a href="#uslugi" class="btn btn-ghost">Zobacz usługi</a></div>
+</div>
+<div class="ph" style="flex:1 1 380px;min-width:0;height:380px;border-radius:28px;flex-direction:column;gap:10px">
+<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#8A6E4B" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Twoje zdjęcie z pupilem</div>
+</section>
+
+<section id="uslugi" class="wrap">
+<h2>Usługi</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<article class="card" style="padding:26px"><h3 style="margin:0 0 8px;font-size:22px">Spacery</h3><p class="muted" style="margin:0 0 14px;line-height:1.55">Spacery w wybranych godzinach, dopasowane do temperamentu i kondycji psa.</p><p style="margin:0;font-weight:700;color:#3F5B45">[cena] zł / spacer</p></article>
+<article class="card" style="padding:26px"><h3 style="margin:0 0 8px;font-size:22px">Opieka petsitterska i noclegi</h3><p class="muted" style="margin:0 0 14px;line-height:1.55">Opieka na czas wyjazdu – karmienie, zabawa, podawanie leków i relacje ze zdjęciami.</p><p style="margin:0;font-weight:700;color:#3F5B45">[cena] zł / doba</p></article>
+<article class="card" style="padding:26px"><h3 style="margin:0 0 8px;font-size:22px">Zlecenia specjalne</h3><p class="muted" style="margin:0 0 14px;line-height:1.55">Wizyty domowe, transport do weterynarza i inne potrzeby – wycena indywidualna.</p><p style="margin:0;font-weight:700;color:#3F5B45">od [cena] zł / wizyta</p></article>
+</div>
+</section>
+
+<section id="rezerwacja" class="wrap">
+<h2 style="margin-bottom:8px">Rezerwacja i cena</h2>
+<p class="muted" style="margin:0 0 24px">Wybierz usługę i termin – cena przelicza się od razu. Ceny w podglądzie są przykładowe.</p>
+<div id="svcTabs" role="tablist" aria-label="Rodzaj usługi" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div class="card" style="flex:1 1 420px;min-width:0;padding:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong class="disp" style="font-size:20px">Grudzień 2026</strong><span id="calHint" class="muted" style="font-size:13px"></span></div>
+<div class="grid7" style="font-size:12px;font-weight:700;color:#7A6F63;text-align:center;margin-bottom:6px"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span></div>
+<div id="cal" class="grid7"></div>
+<div class="muted" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#3F5B45"></span>wybrane</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#EDE6DC;border:1px solid #CFC3B3"></span>zajęte</span></div>
+</div>
+<div class="card" style="flex:1 1 340px;min-width:0;padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-weight:700">Liczba zwierząt</span>
+<div style="display:flex;align-items:center;gap:10px">
+<button type="button" class="pill" aria-label="Mniej zwierząt" onclick="S.pets=Math.max(1,S.pets-1);render()" style="width:44px;padding:0;font-size:20px">−</button>
+<strong id="pets" style="min-width:20px;text-align:center;font-size:18px">1</strong>
+<button type="button" class="pill" aria-label="Więcej zwierząt" onclick="S.pets=Math.min(6,S.pets+1);render()" style="width:44px;padding:0;font-size:20px">+</button></div></div>
+<button type="button" id="tHoliday" class="toggle" onclick="S.holiday=!S.holiday;render()">Termin świąteczny (+30%)</button>
+<button type="button" id="tMeds" class="toggle" onclick="S.meds=!S.meds;render()">Podawanie leków (+15 zł / dzień)</button>
+<div style="border-top:1px dashed #D9C7AE;padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:15px">
+<div style="display:flex;justify-content:space-between"><span id="unitLine"></span><span id="baseTxt"></span></div>
+<div id="discRow" style="display:none;justify-content:space-between;color:#3F5B45"><span>Rabat za dłuższy pobyt (−10%)</span><span id="discTxt"></span></div>
+<div class="disp" style="display:flex;justify-content:space-between;font-size:26px;margin-top:6px"><span>Razem</span><span id="totalTxt"></span></div></div>
+<div role="radiogroup" aria-label="Sposób płatności" style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" id="pFull" class="pill" role="radio" onclick="S.deposit=false;render()"></button>
+<button type="button" id="pDep" class="pill" role="radio" onclick="S.deposit=true;render()"></button></div>
+<a href="#kontakt" class="btn" style="text-align:center">Przejdź do płatności</a>
+<p class="muted" style="margin:0;font-size:13px;line-height:1.5">Płatność BLIK, kartą lub przelewem. Bezpłatne odwołanie do 7 dni przed terminem. Po zakończonej opiece możesz zostawić napiwek 10%, 20% lub 30%.</p>
+</div>
+</div>
+</section>
+
+<section id="galeria" class="wrap">
+<h2>Galeria</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<div class="ph" style="aspect-ratio:4/3">Zdjęcie 1</div><div class="ph" style="aspect-ratio:4/3">Zdjęcie 2</div><div class="ph" style="aspect-ratio:4/3">Zdjęcie 3</div>
+<div class="ph" style="aspect-ratio:4/3">Zdjęcie 4</div><div class="ph" style="aspect-ratio:4/3">Zdjęcie 5</div><div class="ph" style="aspect-ratio:4/3">Zdjęcie 6</div>
+</div>
+</section>
+
+<section id="kontakt" class="wrap">
+<h2 style="margin-bottom:18px">Kontakt i zlecenie</h2>
+<div role="tablist" aria-label="Rodzaj formularza" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+<button type="button" id="fC" class="pill" role="tab" onclick="S.form='contact';render()">Kontakt</button>
+<button type="button" id="fO" class="pill" role="tab" onclick="S.form='order';render()">Zlecenie + karta pupila</button></div>
+<form class="card" onsubmit="return false" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<label class="f">Imię<input type="text"></label>
+<label class="f">E-mail lub telefon<input type="text"></label>
+<label class="f pet">Imię i gatunek pupila<input type="text"></label>
+<label class="f pet">Wiek, waga, rasa<input type="text"></label>
+<label class="f pet">Leki, dieta, alergie<input type="text"></label>
+<label class="f pet">Zwyczaje i lęki<input type="text"></label>
+<label class="f" style="grid-column:1/-1">Wiadomość<textarea rows="4" style="resize:vertical"></textarea></label>
+<div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="submit" class="btn">Wyślij</button>
+<a href="#kontakt" class="btn btn-ghost" style="display:flex;align-items:center;gap:8px;padding:12px 18px">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3F5B45" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Napisz na WhatsApp</a></div>
+</form>
+</section>
+
+<section id="faq" class="wrap" style="padding-bottom:72px">
+<h2>Pytania i odpowiedzi</h2>
+<div id="faqList" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+</main>
+
+<footer style="background:#3F5B45;color:#F3ECE2">
+<div style="max-width:1120px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px">
+<span>© 2026 [Nazwa marki] · opieka nad zwierzętami</span><span>[miasto] · [telefon] · [e-mail]</span></div>
+</footer>
+
+<script>
+const S={service:'opieka',start:14,end:18,pets:1,holiday:false,meds:false,deposit:true,form:'contact',faq:0};
+const BUSY=[5,6,12,24,25,26];
+const RATES={spacery:45,opieka:130,specjalne:60};
+const SVCS=[['spacery','Spacery'],['opieka','Opieka i noclegi'],['specjalne','Zlecenia specjalne']];
+const FAQ=[
+['Jak zarezerwować termin?','Wybierz usługę i daty w kalendarzu, wypełnij kartę pupila i opłać całość albo 40% zaliczki. Termin blokuje się automatycznie po potwierdzeniu.'],
+['Czy mogę odwołać rezerwację?','Tak, bezpłatnie do 7 dni przed rozpoczęciem opieki.'],
+['Czy dostanę zdjęcia z opieki?','Tak – codziennie wysyłam zdjęcia i krótkie filmiki przez WhatsApp lub Messenger.'],
+['Czy przed opieką się poznamy?','Tak, przed pierwszym zleceniem umawiamy spotkanie zapoznawcze. Przypomnienie o nim przyjdzie e-mailem.']];
+const $=id=>document.getElementById(id);
+const zl=v=>Math.round(v).toLocaleString('pl-PL')+' zł';
+function render(){
+  $('svcTabs').innerHTML=SVCS.map(([id,l])=>`<button type="button" role="tab" aria-selected="${S.service===id}" class="pill${S.service===id?' on':''}" onclick="S.service='${id}';render()">${l}</button>`).join('');
+  const lo=S.start,hi=S.end||S.start;
+  let cells='<button class="day blank" disabled aria-hidden="true"></button>';
+  for(let d=1;d<=31;d++){const b=BUSY.includes(d),sel=d>=lo&&d<=hi&&!b;
+    cells+=`<button type="button" class="day${b?' busy':''}${sel?' sel':''}" ${b?'disabled':''} aria-label="${d} grudnia${b?', zajęte':''}" onclick="pick(${d})">${d}</button>`;}
+  for(let i=32;i<=34;i++)cells+='<button class="day blank" disabled aria-hidden="true"></button>';
+  $('cal').innerHTML=cells;
+  $('calHint').textContent=S.end?`${lo}–${hi} grudnia`:'Wybierz dzień końcowy';
+  const units=S.service==='opieka'?Math.max(1,hi-lo):(hi-lo+1);
+  let base=units*(RATES[S.service]+(S.pets-1)*25); if(S.meds)base+=units*15; if(S.holiday)base*=1.3;
+  const disc=units>=7?base*.1:0,total=Math.round(base-disc);
+  const word=S.service==='opieka'?(units===1?'doba':'doby'):(S.service==='spacery'?'spacer(y)':'wizyt(y)');
+  $('pets').textContent=S.pets;
+  $('unitLine').textContent=`${units} × ${word}${S.pets>1?', '+S.pets+' zwierzęta':''}`;
+  $('baseTxt').textContent=zl(base);
+  $('discRow').style.display=disc?'flex':'none'; $('discTxt').textContent='−'+zl(disc);
+  $('totalTxt').textContent=zl(total);
+  $('tHoliday').classList.toggle('on',S.holiday);$('tHoliday').setAttribute('aria-pressed',S.holiday);
+  $('tMeds').classList.toggle('on',S.meds);$('tMeds').setAttribute('aria-pressed',S.meds);
+  $('pFull').textContent='Całość: '+zl(total);$('pDep').textContent='Zaliczka 40%: '+zl(total*.4);
+  $('pFull').classList.toggle('on',!S.deposit);$('pDep').classList.toggle('on',S.deposit);
+  $('pFull').setAttribute('aria-checked',!S.deposit);$('pDep').setAttribute('aria-checked',S.deposit);
+  $('fC').classList.toggle('on',S.form==='contact');$('fO').classList.toggle('on',S.form==='order');
+  document.querySelectorAll('.pet').forEach(e=>e.style.display=S.form==='order'?'flex':'none');
+  $('faqList').innerHTML=FAQ.map(([q,a],i)=>`<div class="card" style="border-radius:18px"><button type="button" class="faq-q" aria-expanded="${S.faq===i}" onclick="S.faq=S.faq===${i}?-1:${i};render()">${q}<span aria-hidden="true">${S.faq===i?'−':'+'}</span></button>${S.faq===i?`<p class="muted" style="margin:0;padding:0 20px 18px;line-height:1.6">${a}</p>`:''}</div>`).join('');
+}
+function pick(d){ if(!S.start||S.end||d<S.start){S.start=d;S.end=null}else{S.end=d} render(); }
+render();
+// łapka zamiast kursora
+const paw=$('paw');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  addEventListener('mousemove',e=>{paw.style.display='block';paw.style.left=e.clientX+'px';paw.style.top=e.clientY+'px'});
+  document.addEventListener('mouseleave',()=>paw.style.display='none');
+  addEventListener('mousedown',()=>{paw.classList.remove('tap');void paw.offsetWidth;paw.classList.add('tap');setTimeout(()=>paw.classList.remove('tap'),260)});
+}
+</script>
+</body>
+</html>
